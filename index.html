@@ -1,499 +1,156 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e8dfd0">
-<title>DYN Noodles | Interactive Flip Menu</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DYN Noodles | Menu</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Lilita+One&display=swap');
-:root{
- --paper:#d8c2a4;--paper-hi:#e7d5bd;--paper-low:#c7aa86;
- --ink:#352318;--muted:#6e523d;--orange:#d96a2d;--orange-deep:#883c1b;
- --rule:rgba(75,48,29,.23);--shadow:rgba(55,34,20,.22);
- --display:'Lilita One','Cooper Black','Arial Rounded MT Bold',sans-serif;
- --body:'DM Sans','Trebuchet MS',Arial,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:Arial,Helvetica,sans-serif;background:#d4c7b5}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
- radial-gradient(ellipse at 14% 10%,rgba(255,255,255,.35),transparent 40%),
- radial-gradient(ellipse at 86% 75%,rgba(122,91,58,.10),transparent 43%),
- repeating-linear-gradient(0deg,rgba(75,52,32,.018) 0,rgba(75,52,32,.018) 1px,transparent 1px,transparent 4px),
- var(--paper)}
-button{font:inherit}
-.topbar{height:56px;padding:0 clamp(15px,4vw,58px);display:flex;align-items:center;justify-content:space-between;font-size:9px;text-transform:uppercase;letter-spacing:.2em;color:var(--muted)}
-.brand{font-weight:900;color:var(--orange-deep);font-size:12px;letter-spacing:.22em}
-.top-meta{white-space:nowrap}
-.intro{padding:26px 18px 22px;text-align:center}
-.logo{font-size:clamp(62px,9vw,98px);line-height:.77;font-weight:950;letter-spacing:-.13em;color:var(--orange);padding-right:.13em}
-.logo-sub{margin-top:18px;font-size:9px;letter-spacing:.4em;font-weight:700}
-.intro-line{width:38px;height:2px;background:var(--orange);margin:19px auto 12px}
-.intro-caption{font:italic 13px Georgia,serif;color:var(--muted);margin:0}
-.category-nav{position:sticky;top:0;z-index:20;background:rgba(232,223,208,.96);backdrop-filter:blur(12px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.category-nav-inner{max-width:1450px;margin:auto;display:flex;align-items:center;gap:clamp(17px,2.5vw,34px);overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:0 clamp(15px,4vw,58px);min-height:54px}
-.category-nav-inner::-webkit-scrollbar{display:none}
-.category-button{position:relative;flex:0 0 auto;border:0;background:transparent;color:var(--muted);padding:8px 0 10px;text-transform:uppercase;font-size:9px;letter-spacing:.15em}
-.category-button:after{content:"";position:absolute;left:0;right:100%;height:2px;bottom:0;background:var(--orange);transition:right .24s}
-.category-button:hover,.category-button.active{color:var(--orange-deep)}
-.category-button.active:after{right:0}
-.book-area{padding:26px clamp(8px,2vw,30px) 38px}
-.book-wrap{max-width:1600px;margin:0 auto;perspective:2400px;position:relative}
-.book{display:grid;grid-template-columns:1fr 1fr;position:relative;min-height:735px;border-radius:7px;overflow:hidden;background:linear-gradient(90deg,#e8dfd0 0%,#e4dacb 49.25%,#cdbda8 49.85%,#eee6d9 50.3%,#e7ddcd 100%);box-shadow:0 24px 70px var(--shadow),0 2px 7px rgba(47,33,22,.13)}
-.book:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;transform:translateX(-50%);z-index:4;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(70,49,31,.13),rgba(255,255,255,.42),rgba(68,45,27,.12),transparent)}
-.page{position:relative;min-width:0;padding:26px clamp(18px,3vw,46px) 24px;display:flex;flex-direction:column;overflow:hidden;background:
- radial-gradient(ellipse at 20% 8%,rgba(255,255,255,.26),transparent 50%),
- repeating-linear-gradient(0deg,rgba(80,55,34,.014) 0,rgba(80,55,34,.014) 1px,transparent 1px,transparent 4px)}
-.page-left{border-right:1px solid rgba(70,49,31,.08)}
-.page-top{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid rgba(70,49,31,.16);padding-bottom:11px;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#776757}
-.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:22px 0 7px}
-.kicker{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange-deep);font-weight:700;margin-bottom:8px}
-.category-title{font:400 clamp(38px,5vw,68px)/.88 Georgia,serif;text-transform:uppercase;letter-spacing:-.05em;margin:0}
-.page-number{font:italic 12px Georgia,serif;color:var(--muted);white-space:nowrap;padding-bottom:4px}
-.category-intro{font:italic 12px/1.5 Georgia,serif;color:var(--muted);max-width:340px;margin:5px 0 0}
-.page-continuation{padding:26px 0 12px}
-.page-continuation .category-title{font-size:clamp(27px,3vw,42px)}
-.dishes{display:flex;flex-direction:column;flex:1;justify-content:space-evenly;gap:12px;padding-top:8px}
-.dish{position:relative;min-height:270px;flex:1;display:flex;align-items:center;cursor:pointer;outline-offset:4px}
-.dish-image{position:absolute;right:0;top:0;width:80%;height:100%;object-fit:contain;mix-blend-mode:multiply;filter:saturate(.94) contrast(.98);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.dish:hover .dish-image,.dish:focus-visible .dish-image{transform:scale(1.045)}
-.dish-copy{position:relative;z-index:2;width:47%;align-self:flex-start;padding-top:14%;pointer-events:none}
-.dish:nth-child(even) .dish-image{right:auto;left:0;width:82%}
-.dish:nth-child(even) .dish-copy{margin-left:auto;text-align:right;padding-top:12%}
-.dish-name{font-size:10px;line-height:1.3;letter-spacing:.055em;text-transform:uppercase;font-weight:800;margin:0 0 6px}
-.dish-description{font:italic 10px/1.5 Georgia,serif;color:#675747;margin:0;max-width:205px}
-.dish:nth-child(even) .dish-name,.dish:nth-child(even) .dish-description{margin-left:auto}
-.dish-price{display:block;color:var(--orange-deep);font-size:10px;font-weight:700;margin-top:7px;letter-spacing:.04em}
-.dish-number{display:block;color:#8b7c6c;font-size:8px;letter-spacing:.17em;margin-bottom:5px}
-.empty-page{align-items:center;justify-content:center;text-align:center}
-.empty-logo{font-weight:950;font-size:76px;color:rgba(223,108,50,.78);letter-spacing:-.13em;padding-right:.13em}
-.empty-note{font:italic 14px Georgia,serif;color:var(--muted);margin-top:18px}
-.page-turn-sheet{position:absolute;z-index:12;top:0;bottom:0;width:50%;background:var(--paper-hi);transform-style:preserve-3d;box-shadow:0 0 22px rgba(0,0,0,.12);pointer-events:none}
-.page-turn-sheet.forward{right:0;transform-origin:left center;animation:turnForward .78s cubic-bezier(.45,.02,.25,1) forwards}
-.page-turn-sheet.backward{left:0;transform-origin:right center;animation:turnBackward .78s cubic-bezier(.45,.02,.25,1) forwards}
-.turn-face{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;background:linear-gradient(90deg,#e9e0d1,#eee6d8);padding:26px clamp(18px,3vw,46px) 24px}
-.turn-face.back{transform:rotateY(180deg);background:linear-gradient(90deg,#e7ddcd,#eae1d3)}
-.page-turn-sheet.backward .turn-face.back{transform:rotateY(-180deg)}
-@keyframes turnForward{0%{transform:rotateY(0)}100%{transform:rotateY(-180deg)}}
-@keyframes turnBackward{0%{transform:rotateY(0)}100%{transform:rotateY(180deg)}}
-.book.turning{overflow:visible}
-.controls{display:flex;align-items:center;justify-content:center;gap:20px;padding:22px 10px 0}
-.turn-control{border:1px solid var(--rule);background:rgba(240,232,218,.55);color:var(--ink);padding:11px 18px;text-transform:uppercase;letter-spacing:.14em;font-size:9px;transition:background .2s,border .2s}
-.turn-control:hover:not(:disabled){background:var(--orange);border-color:var(--orange);color:white}
-.turn-control:disabled{opacity:.35;cursor:default}
-.spread-count{min-width:88px;text-align:center;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.end{padding:40px 20px 56px;text-align:center}
-.end strong{font-size:38px;color:var(--orange);letter-spacing:-.12em}
-.end p{font:italic 13px Georgia,serif;color:var(--muted)}
-.modal{position:fixed;inset:0;z-index:40;background:rgba(29,20,14,.84);display:none;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}
-.modal-box{width:min(900px,100%);max-height:94vh;background:var(--paper);display:grid;grid-template-columns:1.1fr .9fr;position:relative;overflow:auto;box-shadow:0 30px 90px rgba(0,0,0,.3)}
-.modal-photo{background:var(--paper-low);display:flex;align-items:center;justify-content:center;min-height:360px}
-.modal-photo img{width:100%;height:100%;max-height:76vh;object-fit:contain;mix-blend-mode:multiply}
-.modal-copy{align-self:center;padding:clamp(22px,4vw,45px)}
-.modal-kicker{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange-deep)}
-.modal-name{font:400 clamp(28px,4vw,44px)/1.1 Georgia,serif;margin:15px 0 10px}
-.modal-desc{font:italic 14px/1.75 Georgia,serif;color:var(--muted)}
-.modal-price{display:block;font-size:12px;font-weight:700;color:var(--orange-deep);margin-top:18px}
-.close{position:absolute;right:9px;top:9px;width:38px;height:38px;border:0;background:var(--paper);font-size:22px;z-index:3}
-.footer{padding:17px clamp(15px,4vw,58px);border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;text-transform:uppercase;letter-spacing:.15em;font-size:8px;color:var(--muted)}
-@media(max-width:760px){
- .intro{padding-top:15px}.logo{font-size:72px}.intro-caption{font-size:11px}
- .book-area{padding:15px 7px 26px}
- .book{min-height:700px}
- .page{padding:20px 17px 18px}
- .category-title{font-size:clamp(34px,5.5vw,49px)}
- .dish{min-height:260px}
- .dish-copy{width:49%;padding-top:15%}
- .dish-name{font-size:9px}.dish-description{font-size:9px}
-}
-@media(max-width:560px){
- .topbar{height:48px;padding:0 14px}.top-meta{font-size:7px}
- .intro{padding:22px 14px 20px}.logo{font-size:70px}.logo-sub{font-size:8px;margin-top:13px}
- .intro-line{margin:14px auto 10px}.intro-caption{font-size:11px}
- .category-nav-inner{gap:19px;min-height:48px;padding:0 14px}
- .category-button{font-size:8px}
- .book-area{padding:12px 6px 22px}
- .book{grid-template-columns:1fr;min-height:0;border-radius:4px;background:var(--paper-hi)}
- .book:before{display:none}
- .page{min-height:650px;padding:19px 18px 20px}
- .page-left{border-right:0;border-bottom:1px solid rgba(70,49,31,.16)}
- .category-title{font-size:54px}
- .dish{min-height:270px}
- .dish-image{width:82%}
- .dish:nth-child(even) .dish-image{width:82%}
- .dish-name{font-size:10px}.dish-description{font-size:9px}
- .page-turn-sheet{display:none}
- .controls{gap:10px;padding-top:16px}
- .turn-control{padding:10px 12px;font-size:8px}
- .spread-count{min-width:65px;font-size:8px}
- .footer{flex-direction:column}
- .modal{padding:8px}.modal-box{grid-template-columns:1fr;max-height:96vh}
- .modal-photo{min-height:0;height:42vh}.modal-photo img{max-height:42vh}.modal-copy{padding:20px}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-/* DYN warm palette, display typography and separate photo/caption layout */
-body{font-family:var(--body);background:#c9b08d}
-.brand,.logo,.logo-sub,.category-button,.kicker,.category-title,.turn-control,
-.spread-count,.empty-logo,.modal-kicker,.modal-name,.modal-price,.dish-name{font-family:var(--display)}
-.brand{font-size:15px;letter-spacing:.02em;color:var(--orange-deep)}
-.logo{font-size:clamp(72px,10vw,116px);letter-spacing:-.09em;text-shadow:1px 2px 0 rgba(87,42,18,.08)}
-.logo-sub{font-size:11px;letter-spacing:.3em}
-.category-button{font-size:11px;letter-spacing:.04em}
-.category-button:after{height:3px}
-.book{background:linear-gradient(90deg,#d9c3a4 0%,#d4bc9b 49.25%,#b99972 49.85%,#e6d2b4 50.3%,#ddc7a8 100%)}
-.page{background:radial-gradient(ellipse at 20% 8%,rgba(255,243,220,.20),transparent 50%),repeating-linear-gradient(0deg,rgba(80,55,34,.02) 0,rgba(80,55,34,.02) 1px,transparent 1px,transparent 4px)}
-.kicker{font-size:11px;letter-spacing:.025em}
-.category-title{font-size:clamp(43px,5.6vw,74px);line-height:.95;letter-spacing:-.055em}
-.category-intro{font-size:14px;line-height:1.6;color:#755d49}
-
-/* Text is in a dedicated panel below the photo; it never overlaps the image. */
-.dish{min-height:0;flex:1 1 0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0 0 12px;border-bottom:1px solid rgba(75,48,29,.23)}
-.dish-visual{position:relative;width:100%;height:clamp(200px,23vw,285px);min-height:200px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:transparent}
-.dish-image{position:relative;inset:auto;display:block;width:100%;height:100%;max-height:285px;object-fit:contain;padding:5px;mix-blend-mode:multiply;filter:saturate(.94) contrast(1.05);transition:transform .42s ease}
-.dish:hover .dish-image,.dish:focus-visible .dish-image{transform:scale(1.035)}
-.dish-copy{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:14px;row-gap:7px;padding:13px 3px 3px;border-top:1px solid rgba(75,48,29,.22);background:transparent;text-align:left;pointer-events:none}
-.dish-number{display:none}
-.dish-name{grid-column:1;grid-row:1;font-size:clamp(14px,1.35vw,18px);line-height:1.2;letter-spacing:-.025em;text-transform:none;font-weight:400;margin:0;color:var(--ink)}
-.dish-price{grid-column:2;grid-row:1;display:block;position:static;color:var(--orange-deep);font-family:var(--display);font-size:14px;font-weight:400;white-space:nowrap;letter-spacing:0;margin:0}
-.dish-description{grid-column:1/-1;grid-row:2;font:14px/1.55 var(--body);color:#6e5541;margin:0;max-width:100%}
-.empty-logo{font-size:86px;color:rgba(223,108,50,.82)}
-.turn-control{font-size:11px;letter-spacing:.03em;background:#f0e3cf;border-color:rgba(75,48,29,.25)}
-.spread-count{font-size:11px;letter-spacing:.03em}
-.modal-photo{background:var(--paper-low)}
-.modal-photo img{mix-blend-mode:multiply}
-.modal-name{font-size:clamp(30px,4vw,46px);letter-spacing:-.035em}
-.modal-desc{font-family:var(--body);font-size:15px;line-height:1.7}
-.modal-price{font-size:14px}
-@media(max-width:760px){
- .dish{min-height:0;flex:auto}
- .dish-visual{height:clamp(190px,35vw,245px);min-height:190px}
- .dish-image{max-height:245px}
- .dish-name{font-size:15px}
- .dish-description{font-size:13px}
- .dish-price{font-size:13px}
-}
-@media(max-width:560px){
- .logo{font-size:78px}
- .category-button{font-size:10px}
- .category-title{font-size:58px}
- .dish{min-height:0;flex:auto;display:flex;flex-direction:column;gap:0}
- .dish-visual{height:220px;min-height:220px;flex:0 0 220px}
- .dish-image{max-height:220px;padding:3px}
- .dish-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px 2px 13px;column-gap:8px}
- .dish-name{font-size:15px;grid-column:1;grid-row:1}
- .dish-price{font-size:13px;grid-column:2;grid-row:1}
- .dish-description{font-size:13px;grid-column:1/-1;grid-row:2;line-height:1.55}
- .turn-control{font-size:9px}
-}
-
-
-/* Phone-first, refined editorial dish cards */
-.dish-title-above{display:block;width:100%;margin:0;padding:0 0 12px;font-family:var(--display);font-size:clamp(17px,2vw,23px);line-height:1.18;letter-spacing:-.025em;color:var(--ink);text-align:left}
-.dish{gap:0;min-width:0;overflow:visible}
-.dish-visual{background:transparent;min-width:0}
-.dish-image{object-fit:contain;max-width:100%;}
-.image-unavailable{display:flex;align-items:center;justify-content:center;background:rgba(75,48,29,.045);border:1px dashed rgba(75,48,29,.25);color:var(--muted);font:12px var(--body)}
-.image-unavailable:after{content:'Dish photo unavailable';padding:12px;text-align:center}
-.dish-copy{padding-top:12px;border-top:1px solid rgba(75,48,29,.18)}
-@media(max-width:760px){
- body{overflow-x:hidden}
- .book{width:100%;max-width:100%;}
- .page{overflow-y:auto;overscroll-behavior:contain}
- .dish{display:flex;flex-direction:column;flex:0 0 auto;width:100%;margin:0 0 26px;padding:0 0 22px}
- .dish-title-above{font-size:20px;padding:0 0 12px}
- .dish-visual{height:clamp(240px,68vw,370px);min-height:240px;width:100%;flex:0 0 auto}
- .dish-image{height:100%;max-height:none;width:100%;padding:0}
- .dish-copy{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding:12px 0 0}
- .dish-description{grid-column:1/-1;grid-row:1;font-size:14px;line-height:1.65}
- .dish-price{grid-column:2;grid-row:2;font-size:15px}
- .dish-number{grid-column:1;grid-row:2}
- .page-heading{margin-bottom:18px}
- .category-title{font-size:clamp(38px,11vw,58px)}
- .category-intro{font-size:14px}
-}
-@media(max-width:560px){
- .book{height:calc(100dvh - 145px)}
- .page{padding:22px 18px 30px}
- .dish{margin-bottom:24px}
- .dish-visual{height:clamp(250px,78vw,390px);min-height:250px}
- .dish-title-above{font-size:21px}
- .dish-copy{grid-template-columns:minmax(0,1fr) auto}
- .dish-description{font-size:14px}
-}
-
-
-/* Clear hierarchy: title, photo, description, then price */
-.dish-title-above{margin:0 0 12px!important;padding:0!important;display:block!important;font-family:var(--display);font-size:clamp(19px,4.8vw,24px);line-height:1.2;font-weight:700;color:var(--ink);text-transform:none;letter-spacing:-.02em}
-.dish-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:9px!important;width:100%!important;padding:13px 0 0!important;margin:0!important;border-top:1px solid rgba(75,48,29,.22);text-align:left!important}
-.dish-description{display:block!important;order:1!important;grid-column:auto!important;grid-row:auto!important;margin:0!important;max-width:100%!important;font:14px/1.65 var(--body)!important;color:#6e5541!important}
-.dish-price{display:block!important;order:2!important;grid-column:auto!important;grid-row:auto!important;margin:2px 0 0!important;font-family:var(--display);font-size:15px!important;color:var(--orange-deep)!important}
-.dish-number{display:none!important}
-@media(max-width:560px){.dish-title-above{font-size:21px!important;margin-bottom:12px!important}.dish-copy{gap:10px!important}.dish-description{font-size:14px!important;line-height:1.65!important}}
-
-
-/* Warmer parchment pages and clearer breathing room between dish text */
-:root{--paper:#e2c6a1;--paper-hi:#edd8b8;--paper-low:#c9a77d;--ink:#382417;--muted:#75583e}
-body{background:#d8c0a0}
-.category-nav{background:rgba(237,216,184,.97)}
-.book{background:linear-gradient(90deg,#ead2ae 0%,#e5c9a2 49.25%,#c9a982 49.85%,#f0ddbf 50.3%,#ead2ae 100%)}
-.page{background:radial-gradient(ellipse at 20% 8%,rgba(255,250,235,.32),transparent 50%),repeating-linear-gradient(0deg,rgba(80,55,34,.014) 0,rgba(80,55,34,.014) 1px,transparent 1px,transparent 4px),#e8d0ad}
-.dish-title-above{margin-bottom:24px!important}
-.dish-copy{margin-top:8px!important;padding-top:18px!important;gap:13px!important}
-.dish-description{line-height:1.75!important}
-.turn-face{background:linear-gradient(90deg,#ead2ae,#f0ddbf)}
-.turn-face.back{background:linear-gradient(90deg,#e5c9a2,#ead2ae)}
-
-
-
-/* Refined warm-beige luxury finish and clearer text hierarchy */
-:root{
-  --paper:#ead9bf;
-  --paper-hi:#f3e6d2;
-  --paper-low:#d2b58f;
-  --ink:#342317;
-  --muted:#796047;
-  --orange:#c96b35;
-  --orange-deep:#87431f;
-  --rule:rgba(78,51,29,.18);
-  --shadow:rgba(55,34,20,.16);
-}
-body{background:#d8c3a5}
-.category-nav{background:rgba(243,230,210,.97)}
-.book{
-  background:linear-gradient(90deg,#f0dfc5 0%,#ead5b6 49.25%,#cdb18b 49.85%,#f5e8d4 50.3%,#efddc2 100%);
-  box-shadow:0 24px 70px rgba(55,34,20,.17),0 2px 7px rgba(47,33,22,.09);
-}
-.page{
-  background:
-    radial-gradient(ellipse at 20% 8%,rgba(255,252,242,.52),transparent 52%),
-    repeating-linear-gradient(0deg,rgba(80,55,34,.012) 0,rgba(80,55,34,.012) 1px,transparent 1px,transparent 4px),
-    #efddc3;
-}
-.page-top{border-color:rgba(78,51,29,.14);color:#806b54}
-.category-title{color:#38271a}
-.category-intro{color:#7a6048}
-.dish-title-above{
-  margin-bottom:20px!important;
-  font-size:clamp(20px,2vw,25px);
-  letter-spacing:-.03em;
-  color:#38271a;
-}
-.dish-copy{
-  margin-top:12px!important;
-  padding-top:16px!important;
-  gap:12px!important;
-  border-top:1px solid rgba(78,51,29,.19);
-}
-.dish-description{line-height:1.75!important;color:#725941!important}
-.dish-price{color:#87431f!important}
-.turn-face{background:linear-gradient(90deg,#f0dfc5,#f5e8d4)}
-.turn-face.back{background:linear-gradient(90deg,#ead5b6,#efddc3)}
-.turn-control{background:#f4e7d4;border-color:rgba(78,51,29,.2)}
-@media(max-width:560px){
-  .dish-title-above{font-size:22px!important;margin-bottom:18px!important}
-  .dish-copy{margin-top:12px!important;padding-top:15px!important;gap:12px!important}
-}
-
-/* Descriptions removed from the menu and item detail popup */
-.dish-description,.modal-desc{display:none!important}
-
-/* Phone-only presentation: keep the menu usable on mobile and show a clear notice on larger screens. */
-.phone-only-notice{display:none}
-@media (min-width: 768px){
-  body > *:not(.phone-only-notice){display:none !important}
-  .phone-only-notice{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:32px;text-align:center;background:var(--paper);color:var(--ink)}
-  .phone-only-notice-inner{max-width:440px}
-  .phone-only-notice h1{font:400 38px/1.05 Georgia,serif;margin:0 0 14px}
-  .phone-only-notice p{font:14px/1.6 var(--body);margin:0;color:var(--muted)}
-  .phone-only-notice .notice-brand{font:400 48px/1 var(--display);color:var(--orange);margin-bottom:24px}
-}
-@media (max-width: 767px){
-  .book{grid-template-columns:1fr;min-height:0}
-  .book:before{display:none}
-}
-
-</style>
-</head>
+:root{--orange:#ff6b1a;--ink:#4b2014;--paper:rgba(247,241,232,.94);--line:rgba(234,217,204,.72)}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Arial,Helvetica,sans-serif;background-color:#3a1709;background-image:linear-gradient(rgba(40,12,2,.08),rgba(40,12,2,.08)),url("/DYN-Noodles-Menu/web%202%20%287%29.png?v=2");background-position:center center;background-size:cover;background-attachment:fixed;background-repeat:no-repeat;color:var(--ink);min-height:100vh}
+header{background:rgba(53,20,9,.76);backdrop-filter:blur(8px);text-align:center;padding:36px 16px 20px;border-bottom:1px solid rgba(255,190,150,.28)} header h1{font-size:4rem;line-height:.8;margin:0;color:#ff8a3d;font-weight:950;letter-spacing:-3px}.sub{font-weight:800;color:#ffe7d6;letter-spacing:4px;margin-top:13px;font-size:.95rem}
+nav{position:sticky;top:0;z-index:5;background:rgba(43,17,8,.88);backdrop-filter:blur(10px);display:flex;justify-content:center;gap:4px;overflow:auto;padding:11px 12px;border-bottom:1px solid rgba(255,190,150,.22)}nav a{white-space:nowrap;text-decoration:none;color:#ffe7d6;font-weight:700;padding:8px 12px;font-size:.86rem}
+section{max-width:1150px;margin:auto;padding:42px 20px 8px}h2.section-title{text-align:center;text-transform:uppercase;letter-spacing:2px;font-size:1.35rem;margin:0 0 25px;color:#ffe0c8}.section-title:after{content:"";display:block;width:46px;height:2px;background:var(--orange);margin:10px auto 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:rgba(250,242,229,.84);border:1px solid var(--line);padding:12px 12px 14px;display:flex;flex-direction:column;min-width:0}.photo{height:230px;display:flex;align-items:center;justify-content:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}.name{text-align:center;font-size:1rem;font-weight:800;margin:10px 0 5px;color:var(--ink)}.price{text-align:center;font-weight:700;color:#c04b1a}.soon{color:#888;font-size:.85rem}
+.card{cursor:zoom-in;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #4b20141a}
+.card:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.photo-viewer{position:fixed;inset:0;z-index:20;background:rgba(28,16,11,.88);display:none;align-items:center;justify-content:center;padding:20px}
+.photo-viewer.open{display:flex}
+.photo-viewer__panel{position:relative;width:min(920px,100%);max-height:92vh;background:#f7f1e8;border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.photo-viewer__image{display:block;max-width:100%;max-height:76vh;object-fit:contain}
+.photo-viewer__caption{text-align:center;font-weight:800;color:var(--ink)}
+.photo-viewer__price{font-weight:700;color:#c04b1a}
+.photo-viewer__close{position:absolute;right:8px;top:8px;border:0;background:#f7f1e8;color:var(--ink);font-size:1.8rem;line-height:1;cursor:pointer;width:40px;height:40px;border-radius:50%}
+.photo-viewer__close:focus-visible{outline:3px solid var(--orange)}
+@media(max-width:720px){.photo-viewer{padding:10px}.photo-viewer__panel{padding:12px}.photo-viewer__image{max-height:72vh}}
+footer{text-align:center;padding:45px 10px;color:#ffe0c8;font-size:.8rem}
+@media(max-width:720px){header{padding-top:28px}header h1{font-size:3.2rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:8px}.photo{height:160px}.name{font-size:.86rem;margin-top:7px}.price{font-size:.84rem}section{padding:30px 10px 4px}nav{justify-content:flex-start}}
+</style></head>
 <body>
-<div class="phone-only-notice" aria-label="Phone-only menu notice"><div class="phone-only-notice-inner"><div class="notice-brand">DYN</div><h1>Best enjoyed on your phone</h1><p>Please open this menu on a phone for the intended experience. Scan the restaurant’s QR code with your phone camera to view it.</p></div></div>
-<header class="topbar"><div class="brand">DYN NOODLES</div><div class="top-meta">ERBIL · MENU</div></header>
-<section class="intro">
- <div class="logo">DYN</div><div class="logo-sub">NOODLES · MENU</div>
- <div class="intro-line"></div>
- <p class="intro-caption">Turn through the menu and discover your favourites.</p>
-</section>
-<nav class="category-nav"><div class="category-nav-inner" id="categoryNav"></div></nav>
-<main class="book-area">
- <div class="book-wrap">
-  <div class="book" id="book" aria-live="polite"></div>
-  <div class="controls">
-   <button class="turn-control" id="previous" type="button">← Previous</button>
-   <span class="spread-count" id="spreadCount">01 / 01</span>
-   <button class="turn-control" id="next" type="button">Next →</button>
+<header><h1>DYN</h1><div class="sub">NOODLES • MENU</div></header>
+<nav><a href="#breakfast">Breakfast</a><a href="#salads">Salads</a><a href="#appetizers">Appetizers</a><a href="#sushi">Sushi</a><a href="#main">Main Course</a><a href="#hot">Hot Drinks</a><a href="#cold">Cold Drinks</a><a href="#shisha">Shisha</a></nav>
+<main>
+<section id="breakfast"><h2 class="section-title">Breakfast</h2><div class="grid">
+<article class="card"><div class="photo"><img src="shabata sandwich-200kb.jpg" alt="Omelette Shabata"></div><div class="name">Omelette Shabata</div><div class="price">9,500 IQD</div></article>
+<article class="card"><div class="photo"><img src="avocado toast-200kb.jpg" alt="Avocado Toast"></div><div class="name">Avocado Toast</div><div class="price">10,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="spinich om-200kb.jpg" alt="Spinach Omelette"></div><div class="name">Spinach Omelette</div><div class="price">10,000 IQD</div></article>
+</div></section>
+<section id="salads"><h2 class="section-title">Salads</h2><div class="grid">
+<article class="card"><div class="photo"><img src="page-11.png" alt="Crab Salad"></div><div class="name">Crab Salad</div><div class="price">10,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="beetroot salad.jpg" alt="Beetroot Salad"></div><div class="name">Beetroot Salad</div><div class="price">8,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="page-13.png" alt="Crispy Chicken Salad"></div><div class="name">Crispy Chicken Salad</div><div class="price">12,000 IQD</div></article><article class="card"><div class="photo"><img src="classic ceaser.jpeg" alt="Classic Ceaser"></div><div class="name">Classic Ceaser</div><div class="price">8,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="grilled ceaserr.jpeg" alt="Grilled Ceaser"></div><div class="name">Grilled Ceaser</div><div class="price">12,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="crispy ceaser.jpeg" alt="Crispy Ceaser"></div><div class="name">Crispy Ceaser</div><div class="price">14,000 IQD</div></article></div></section>
+<section id="appetizers"><h2 class="section-title">Appetizers</h2><div class="grid">
+<article class="card"><div class="photo"><img src="page-02.png" alt="Beef Pani Puri"></div><div class="name">Beef Pani Puri</div><div class="price">10,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="page-03.png" alt="Chicken Pani Puri"></div><div class="name">Chicken Pani Puri</div><div class="price">8,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="page-07.png" alt="Fried Kimchi"></div><div class="name">Fried Kimchi</div><div class="price">8,000 IQD</div></article>
+</div></section>
+<section id="sushi"><h2 class="section-title">Sushi</h2><div class="grid">
+<article class="card"><div class="photo"><img src="salmon nigiri-100kb.jpg" alt="Salmon Nigiri"></div><div class="name">Salmon Nigiri</div><div class="price">10,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="page-05.png" alt="California Roll"></div><div class="name">California Roll</div><div class="price">10,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="dragon roll-100kb.jpg" alt="Dragon Roll"></div><div class="name">Dragon Roll</div><div class="price">10,000 IQD</div></article>
+</div></section>
+<section id="main"><h2 class="section-title">Main Course</h2><div class="grid">
+<article class="card"><div class="photo"><img src="page-08.png" alt="Beef Dumplings"></div><div class="name">Beef Dumplings</div><div class="price">12,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="chicken dumplings.jpg" alt="Chicken Dumplings"></div><div class="name">Chicken Dumplings</div><div class="price">10,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="philly cheese steak-100kb.jpg" alt="Philly Cheese Steak"></div><div class="name">Philly Cheese Steak</div><div class="price">13,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="page-14.png" alt="Crispy Chicken Sandwich"></div><div class="name">Crispy Chicken Sandwich</div><div class="price">12,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="katsu sando.jpeg" alt="Katsu Sando"></div><div class="name">Katsu Sando</div><div class="price">10,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="page-16.png" alt="DYN Burger"></div><div class="name">DYN Burger</div><div class="price">15,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="trend burger.jpeg" alt="Trend Burger"></div><div class="name">Trend Burger</div><div class="price">14,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="page-17.png" alt="Truffle Grilled Chicken"></div><div class="name">Truffle Grilled Chicken</div><div class="price">16,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="page-18.png" alt="Salmon Steak"></div><div class="name">Salmon Steak</div><div class="price">25,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="page-22.png" alt="Beef Steak"></div><div class="name">Beef Steak</div><div class="price">20,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="page-27.png" alt="Spicy Noodles"></div><div class="name">Spicy Noodles</div><div class="price">10,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="signeture.png" alt="Signature Noodles"></div><div class="name">Signature Noodles</div><div class="price">10,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="veggie fried rice-100kb.jpg" alt="Veggie Fried Rice"></div><div class="name">Veggie Fried Rice</div><div class="price">10,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="chicken fried rice-100kb.jpg" alt="Chicken Fried Rice"></div><div class="name">Chicken Fried Rice</div><div class="price">12,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="beef fried rice.jpg" alt="Beef Fried Rice"></div><div class="name">Beef Fried Rice</div><div class="price">14,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="veggie noodles-100kb.jpg" alt="Veggie Noodles"></div><div class="name">Veggie Noodles</div><div class="price">10,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="chicken nodlessss.jpeg" alt="Chicken Noodles"></div><div class="name">Chicken Noodles</div><div class="price">12,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="beef noodlessss.jpeg" alt="Beef Noodles"></div><div class="name">Beef Noodles</div><div class="price">14,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="chicken katsuuu.jpeg" alt="Katsu Chicken Noodles"></div><div class="name">Katsu Chicken Noodles</div><div class="price">13,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="beef noodles.jpg" alt="Beef Ramen"></div><div class="name">Beef Ramen</div><div class="price">14,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="beef sizzling-200kb.jpg" alt="Beef Sizzling"></div><div class="name">Beef Sizzling</div><div class="price">15,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="chicken sizzling-200kb.jpg" alt="Chicken Sizzling"></div><div class="name">Chicken Sizzling</div><div class="price">12,000 IQD</div></article>
+</div></section>
+<section id="hot"><h2 class="section-title">Hot Drinks</h2><div class="grid">
+<article class="card"><div class="photo"><img src="page-19.png" alt="Espresso"></div><div class="name">Espresso</div><div class="price">4,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="page-21.png" alt="Double Espresso"></div><div class="name">Double Espresso</div><div class="price">5,500 IQD</div></article>
+<article class="card"><div class="photo"><img src="capputccino.jpg" alt="Cappuccino"></div><div class="name">Cappuccino</div><div class="price">6,500 IQD</div></article>
+</div></section>
+<section id="cold"><h2 class="section-title">Cold Drinks</h2><div class="grid">
+<article class="card"><div class="photo"><img src="iced americano 1-100kb.jpg" alt="Iced Americano"></div><div class="name">Iced Americano</div><div class="price">6,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="passion fruit.webp" alt="Passion Fruit Mojito"></div><div class="name">Passion Fruit Mojito</div><div class="price">7,500 IQD</div></article>
+<article class="card"><div class="photo"><img src="mango.webp" alt="Mango Mojito"></div><div class="name">Mango Mojito</div><div class="price">7,500 IQD</div></article>
+<article class="card"><div class="photo"><img src="iced coffee (1).jpg" alt="Iced Coffee"></div><div class="name">Iced Coffee</div><div class="price soon">Price not listed</div></article>
+<article class="card"><div class="photo"><img src="strawberry mojito.jpg" alt="Strawberry Mojito"></div><div class="name">Strawberry Mojito</div><div class="price">7,500 IQD</div></article>
+</div></section>
+
+<section id="shisha"><h2 class="section-title">Shisha</h2><div class="grid">
+<article class="card"><div class="photo"><img src="shisha.jpeg" alt="English Shish"></div><div class="name">English Shish</div><div class="price">12,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="shisha.jpeg" alt="Double Apple"></div><div class="name">Double Apple</div><div class="price">12,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="shisha.jpeg" alt="Lemon Mint"></div><div class="name">Lemon Mint</div><div class="price">12,000 IQD</div></article>
+<article class="card"><div class="photo"><img src="shisha.jpeg" alt="Gum Mint"></div><div class="name">Gum Mint</div><div class="price">12,000 IQD</div></article>
+</div></section>
+</main><footer>Prices are in Iraqi Dinar (IQD).</footer>
+<div class="photo-viewer" id="photoViewer" aria-hidden="true">
+  <div class="photo-viewer__panel" role="dialog" aria-modal="true" aria-labelledby="photoViewerCaption">
+    <button class="photo-viewer__close" type="button" aria-label="Close image">&times;</button>
+    <img class="photo-viewer__image" id="photoViewerImage" alt="">
+    <div class="photo-viewer__caption" id="photoViewerCaption"></div>
+    <div class="photo-viewer__price" id="photoViewerPrice"></div>
   </div>
- </div>
-</main>
-<section class="end"><strong>DYN</strong><p>Thank you for choosing DYN Noodles.</p></section>
-<footer class="footer"><span>DYN NOODLES</span><span>Prices in Iraqi Dinar (IQD)</span><span>Interactive menu preview</span></footer>
-<div class="modal" id="dishModal" aria-hidden="true">
- <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalName">
-  <button class="close" id="closeModal" type="button" aria-label="Close">&times;</button>
-  <div class="modal-photo"><img id="modalImage" alt=""></div>
-  <div class="modal-copy"><div class="modal-kicker" id="modalCategory"></div><h2 class="modal-name" id="modalName"></h2><span class="modal-price" id="modalPrice"></span></div>
- </div>
 </div>
 <script>
-const items=[{"category":"Breakfast","name":"Omelette Shabata","price":"9,500 IQD","image":"shabata sandwich-200kb.jpg"},{"category":"Breakfast","name":"Avocado Toast","price":"10,000 IQD","image":"avocado toast-200kb.jpg"},{"category":"Breakfast","name":"Spinach Omelette","price":"10,000 IQD","image":"spinich om-200kb.jpg"},{"category":"Salads","name":"Crab Salad","price":"10,000 IQD","image":"page-11.png"},{"category":"Salads","name":"Beetroot Salad","price":"8,000 IQD","image":"beetroot salad.jpg"},{"category":"Salads","name":"Crispy Chicken Salad","price":"12,000 IQD","image":"page-13.png"},{"category":"Salads","name":"Classic Ceaser","price":"8,000 IQD","image":"classic ceaser.jpeg"},{"category":"Salads","name":"Grilled Ceaser","price":"12,000 IQD","image":"grilled ceaserr.jpeg"},{"category":"Salads","name":"Crispy Ceaser","price":"14,000 IQD","image":"crispy ceaser.jpeg"},{"category":"Appetizers","name":"Beef Pani Puri","price":"10,000 IQD","image":"page-02.png"},{"category":"Appetizers","name":"Chicken Pani Puri","price":"8,000 IQD","image":"page-03.png"},{"category":"Appetizers","name":"Fried Kimchi","price":"8,000 IQD","image":"page-07.png"},{"category":"Sushi","name":"Salmon Nigiri","price":"10,000 IQD","image":"salmon nigiri-100kb.jpg"},{"category":"Sushi","name":"California Roll","price":"10,000 IQD","image":"page-05.png"},{"category":"Sushi","name":"Dragon Roll","price":"10,000 IQD","image":"dragon roll-100kb.jpg"},{"category":"Main Course","name":"Beef Dumplings","price":"12,000 IQD","image":"page-08.png"},{"category":"Main Course","name":"Chicken Dumplings","price":"10,000 IQD","image":"chicken dumplings.jpg"},{"category":"Main Course","name":"Philly Cheese Steak","price":"13,000 IQD","image":"philly cheese steak-100kb.jpg"},{"category":"Main Course","name":"Crispy Chicken Sandwich","price":"12,000 IQD","image":"page-14.png"},{"category":"Main Course","name":"Katsu Sando","price":"10,000 IQD","image":"katsu sando.jpeg"},{"category":"Main Course","name":"DYN Burger","price":"15,000 IQD","image":"page-16.png"},{"category":"Main Course","name":"Trend Burger","price":"14,000 IQD","image":"trend burger.jpeg"},{"category":"Main Course","name":"Truffle Grilled Chicken","price":"16,000 IQD","image":"page-17.png"},{"category":"Main Course","name":"Salmon Steak","price":"25,000 IQD","image":"page-18.png"},{"category":"Main Course","name":"Beef Steak","price":"20,000 IQD","image":"page-22.png"},{"category":"Main Course","name":"Spicy Noodles","price":"10,000 IQD","image":"page-27.png"},{"category":"Main Course","name":"Signature Noodles","price":"10,000 IQD","image":"signeture.png"},{"category":"Main Course","name":"Veggie Fried Rice","price":"10,000 IQD","image":"veggie fried rice-100kb.jpg"},{"category":"Main Course","name":"Chicken Fried Rice","price":"12,000 IQD","image":"chicken fried rice-100kb.jpg"},{"category":"Main Course","name":"Beef Fried Rice","price":"14,000 IQD","image":"beef fried rice.jpg"},{"category":"Main Course","name":"Veggie Noodles","price":"10,000 IQD","image":"veggie noodles-100kb.jpg"},{"category":"Main Course","name":"Chicken Noodles","price":"12,000 IQD","image":"chicken nodlessss.jpeg"},{"category":"Main Course","name":"Beef Noodles","price":"14,000 IQD","image":"beef noodlessss.jpeg"},{"category":"Main Course","name":"Katsu Chicken Noodles","price":"13,000 IQD","image":"chicken katsuuu.jpeg"},{"category":"Main Course","name":"Beef Ramen","price":"14,000 IQD","image":"beef noodles.jpg"},{"category":"Main Course","name":"Beef Sizzling","price":"15,000 IQD","image":"beef sizzling-200kb.jpg"},{"category":"Main Course","name":"Chicken Sizzling","price":"12,000 IQD","image":"chicken sizzling-200kb.jpg"},{"category":"Hot Drinks","name":"Espresso","price":"4,000 IQD","image":"page-19.png"},{"category":"Hot Drinks","name":"Double Espresso","price":"5,500 IQD","image":"page-21.png"},{"category":"Hot Drinks","name":"Cappuccino","price":"6,500 IQD","image":"capputccino.jpg"},{"category":"Cold Drinks","name":"Iced Americano","price":"6,000 IQD","image":"iced americano 1-100kb.jpg"},{"category":"Cold Drinks","name":"Passion Fruit Mojito","price":"7,500 IQD","image":"passion fruit.webp"},{"category":"Cold Drinks","name":"Mango Mojito","price":"7,500 IQD","image":"mango.webp"},{"category":"Cold Drinks","name":"Iced Coffee","price":"Price not listed","image":"iced coffee (1).jpg"},{"category":"Cold Drinks","name":"Strawberry Mojito","price":"7,500 IQD","image":"strawberry mojito.jpg"}];
-const categoryIntro=Object.fromEntries([["Breakfast", "A fresh start, served the DYN way."], ["Salads", "Fresh, colourful plates for the table."], ["Appetizers", "A little something to begin."], ["Sushi", "A selection of DYN sushi favourites."], ["Main Course", "Signature dishes and satisfying favourites from our kitchen."], ["Hot Drinks", "A warm cup to enjoy at any moment."], ["Cold Drinks", "Cool, fruity and refreshing choices."]]);
-const categoryNames=Object.keys(categoryIntro);
-const imageBase="https://raw.githubusercontent.com/sins115/DYN-Noodles-Menu/main/";
-const nav=document.getElementById("categoryNav");
-const book=document.getElementById("book");
-const countLabel=document.getElementById("spreadCount");
-const previousButton=document.getElementById("previous");
-const nextButton=document.getElementById("next");
-const modal=document.getElementById("dishModal");
-const spreadList=[];
-let currentSpread=0,turning=false,lastFocused=null;
+(() => {
+  const viewer = document.getElementById('photoViewer');
+  const viewerImage = document.getElementById('photoViewerImage');
+  const caption = document.getElementById('photoViewerCaption');
+  const price = document.getElementById('photoViewerPrice');
+  const closeButton = viewer.querySelector('.photo-viewer__close');
+  let lastTrigger = null;
 
-function imgUrl(file){return imageBase+file.split("/").map(part=>encodeURIComponent(part)).join("/")}
-function esc(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+  function openViewer(card) {
+    const image = card.querySelector('.photo img');
+    if (!image) return;
+    lastTrigger = card;
+    viewerImage.src = image.currentSrc || image.src;
+    viewerImage.alt = image.alt || '';
+    caption.textContent = card.querySelector('.name')?.textContent?.trim() || image.alt || '';
+    price.textContent = card.querySelector('.price')?.textContent?.trim() || '';
+    viewer.classList.add('open');
+    viewer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    closeButton.focus();
+  }
 
-categoryNames.forEach((name,index)=>{
- const group=items.filter(item=>item.category===name);
- const chunks=[];
- for(let i=0;i<group.length;i+=4)chunks.push(group.slice(i,i+4));
- chunks.forEach((chunk,chunkIndex)=>spreadList.push({category:name,categoryIndex:index,chunk,chunkIndex,total:chunks.length}));
- const button=document.createElement("button");
- button.type="button";button.className="category-button";button.textContent=name;
- button.dataset.category=name;
- button.addEventListener("click",()=>jumpToCategory(name));
- nav.appendChild(button);
-});
+  function closeViewer() {
+    viewer.classList.remove('open');
+    viewer.setAttribute('aria-hidden', 'true');
+    viewerImage.removeAttribute('src');
+    document.body.style.overflow = '';
+    if (lastTrigger) lastTrigger.focus();
+  }
 
-function buildPage(spread,side){
- const {category,categoryIndex,chunk,chunkIndex,total}=spread;
- const leftSide=side==="left";
- const sideItems=leftSide?chunk.slice(0,2):chunk.slice(2,4);
- const firstLeft=leftSide&&chunkIndex===0;
- let heading="";
- if(firstLeft){
-  heading=`<div class="page-heading"><div><div class="kicker">DYN MENU · ${String(categoryIndex+1).padStart(2,"0")}</div><h2 class="category-title">${esc(category.toUpperCase())}</h2></div><div class="page-number">${String(chunkIndex+1).padStart(2,"0")} / ${String(total).padStart(2,"0")}</div></div><p class="category-intro">${esc(categoryIntro[category])}</p>`;
- }else{
-  heading=`<div class="page-continuation"><div class="kicker">${esc(category.toUpperCase())} · CONTINUED</div><h2 class="category-title">${esc(category.toUpperCase())}</h2></div>`;
- }
- const features=sideItems.map((item,index)=>{
-  const number=chunkIndex*4+(leftSide?0:2)+index+1;
-  return `<article class="dish" tabindex="0" role="button" data-item="${esc(item.name)}" aria-label="View ${esc(item.name)}">
-   <div class="dish-heading-row"><h3 class="dish-name dish-title-above">${esc(item.name)}</h3><span class="dish-price">${esc(item.price)}</span></div>
-   <div class="dish-visual"><img class="dish-image" src="${imgUrl(item.image)}" alt="${esc(item.name)}" loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('image-unavailable');this.parentElement.setAttribute('aria-label','Image unavailable for ${esc(item.name)}')"></div>
-   <div class="dish-copy"><span class="dish-number">DISH ${String(number).padStart(2,"0")}</span>
-   </div></article>`;
- }).join("");
- const empty=sideItems.length===0;
- return `<div class="page page-${side}${empty?" empty-page":""}">
-  <div class="page-top"><span>DYN NOODLES · MENU</span><span>${String(chunkIndex*2+(leftSide?1:2)).padStart(2,"0")}</span></div>
-  ${heading}
-  ${empty?`<div class="empty-logo">DYN</div><div class="empty-note">Made for good moments.</div>`:`<div class="dishes">${features}</div>`}
- </div>`;
-}
+  document.querySelectorAll('.card').forEach(card => {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'View photo: ' + (card.querySelector('.name')?.textContent?.trim() || 'menu item'));
+    card.addEventListener('click', () => openViewer(card));
+    card.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openViewer(card);
+      }
+    });
+  });
 
-function spreadMarkup(index){
- const spread=spreadList[index];
- return buildPage(spread,"left")+buildPage(spread,"right");
-}
-function setActiveCategory(category){
- document.querySelectorAll(".category-button").forEach(btn=>{
-  const active=btn.dataset.category===category;
-  btn.classList.toggle("active",active);
-  btn.setAttribute("aria-pressed",String(active));
- });
-}
-function updateControls(){
- const spread=spreadList[currentSpread];
- const sameCategory=spreadList[currentSpread-1]?.category===spread.category;
- const nextSame=spreadList[currentSpread+1]?.category===spread.category;
- previousButton.disabled=currentSpread===0;
- nextButton.disabled=currentSpread===spreadList.length-1;
- countLabel.textContent=`${spread.chunkIndex+1} / ${spread.total}`;
- setActiveCategory(spread.category);
-}
-function bindDishActions(){
- book.querySelectorAll(".dish").forEach(el=>{
-  const open=()=>{
-   const item=items.find(i=>i.name===el.dataset.item);
-   if(item)openModal(item,el);
-  };
-  el.addEventListener("click",open);
-  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
-  const image=el.querySelector("img");
-  image.addEventListener("error",()=>{image.style.opacity=".12"});
- });
-}
-function renderInitial(){
- book.innerHTML=spreadMarkup(currentSpread);
- bindDishActions();updateControls();
-}
-function pageShell(inner,side,extra=""){
- return `<div class="turn-face ${side}">${inner}</div>`;
-}
-function flipTo(targetIndex){
- if(turning||targetIndex<0||targetIndex>=spreadList.length||targetIndex===currentSpread)return;
- const oldIndex=currentSpread;
- const forward=targetIndex>oldIndex;
- const oldSpread=spreadList[oldIndex],newSpread=spreadList[targetIndex];
- const oldLeft=buildPage(oldSpread,"left"),oldRight=buildPage(oldSpread,"right");
- const newLeft=buildPage(newSpread,"left"),newRight=buildPage(newSpread,"right");
- const sheet=document.createElement("div");
- sheet.className="page-turn-sheet "+(forward?"forward":"backward");
- if(forward){
-  sheet.innerHTML=pageShell(oldRight,"front")+pageShell(newLeft,"back");
- }else{
-  sheet.innerHTML=pageShell(oldLeft,"front")+pageShell(newRight,"back");
- }
- book.classList.add("turning");
- book.appendChild(sheet);
- turning=true;
- const finish=()=>{
-  currentSpread=targetIndex;
-  book.innerHTML=spreadMarkup(currentSpread);
-  book.classList.remove("turning");
-  turning=false;bindDishActions();updateControls();
- };
- sheet.addEventListener("animationend",finish,{once:true});
- // Fallback in case a browser does not dispatch animationend.
- window.setTimeout(()=>{if(turning&&book.contains(sheet))finish()},900);
-}
-function jumpToCategory(category){
- const target=spreadList.findIndex(s=>s.category===category);
- if(target>=0)flipTo(target);
-}
-previousButton.addEventListener("click",()=>flipTo(currentSpread-1));
-nextButton.addEventListener("click",()=>flipTo(currentSpread+1));
-
-function openModal(item,trigger){
- lastFocused=trigger;
- document.getElementById("modalImage").src=imgUrl(item.image);
- document.getElementById("modalImage").alt=item.name;
- document.getElementById("modalCategory").textContent=item.category;
- document.getElementById("modalName").textContent=item.name;
- document.getElementById("modalPrice").textContent=item.price;
- modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.getElementById("closeModal").focus();
-}
-function closeModal(){
- modal.classList.remove("open");modal.setAttribute("aria-hidden","true");
- document.getElementById("modalImage").removeAttribute("src");document.body.style.overflow="";
- if(lastFocused&&lastFocused.isConnected)lastFocused.focus();
-}
-document.getElementById("closeModal").addEventListener("click",closeModal);
-modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeModal()});
-renderInitial();
-</script>
-</body>
-</html>
-
-
+  closeButton.addEventListener('click', closeViewer);
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) closeViewer();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && viewer.classList.contains('open')) closeViewer();
+  });
+})();
+</script></body></html>
